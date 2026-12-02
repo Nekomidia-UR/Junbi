@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cyo5i7erbl5bs"]
+
+[node name="UIRoot" type="PanelContainer" unique_id=658373301]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="UICenter" type="CenterContainer" parent="." unique_id=247072427]
+layout_mode = 2
+
+[node name="MainSplit" type="VBoxContainer" parent="UICenter" unique_id=1129610156]
+layout_mode = 2
+
+[node name="MainLabel" type="Label" parent="UICenter/MainSplit" unique_id=1803164074]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Chart Select"
+horizontal_alignment = 1
+
+[node name="ButtonSplit" type="VBoxContainer" parent="UICenter/MainSplit" unique_id=1046186109]
+layout_mode = 2
+
+[node name="TestButton" type="Button" parent="UICenter/MainSplit/ButtonSplit" unique_id=703788895]
+layout_mode = 2
+disabled = true
+text = "Test"

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://crev2inf1u6xe"]
 
-[ext_resource type="Script" uid="uid://nq3fu3dxxpss" path="res://ui_root.gd" id="1_06t4h"]
+[ext_resource type="Script" uid="uid://nq3fu3dxxpss" path="res://Scripts/ui_root.gd" id="1_28flt"]
 
 [node name="UIRoot" type="PanelContainer" unique_id=601414987]
 anchors_preset = 15
@@ -8,7 +8,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_06t4h")
+script = ExtResource("1_28flt")
 
 [node name="UICenter" type="CenterContainer" parent="." unique_id=1743314511]
 layout_mode = 2
