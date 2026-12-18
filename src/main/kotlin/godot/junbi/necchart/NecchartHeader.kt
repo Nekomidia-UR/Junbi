@@ -1,14 +1,31 @@
 package godot.junbi.necchart
 
+import godot.annotation.Script
 import java.io.File
 import java.io.InputStream
 
+@Script
 data class NecchartHeader(
 	val buttonCount: UByte,
 	val songName: String,
 	val songArtistName: String,
 	val bpm: UInt
 ) {
+	override fun equals(other: Any?): Boolean {
+		return other is NecchartHeader &&
+				other.songName == songName &&
+				other.bpm == bpm &&
+				other.buttonCount == buttonCount &&
+				other.songArtistName == songArtistName
+	}
+
+	override fun hashCode(): Int {
+		var result = buttonCount.hashCode()
+		result = 31 * result + songName.hashCode()
+		result = 31 * result + songArtistName.hashCode()
+		result = 31 * result + bpm.hashCode()
+		return result
+	}
 	companion object {
 		fun readFromStream(stream: InputStream): NecchartHeader {
 			val magic = String(stream.readNBytes(4))
@@ -33,12 +50,12 @@ data class NecchartHeader(
 
 			return NecchartHeader(buttonCount, songName, songArtistName, bpm)
 		}
-	}
 
-	fun readFromFile(file: File): NecchartHeader {
-		val inputStream = file.inputStream()
-		val header = readFromStream(inputStream)
-		inputStream.close()
-		return header
+		fun readFromFile(file: File): NecchartHeader {
+			val inputStream = file.inputStream()
+			val header = readFromStream(inputStream)
+			inputStream.close()
+			return header
+		}
 	}
 }
