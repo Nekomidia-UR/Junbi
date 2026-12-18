@@ -21,7 +21,7 @@ mono_crash.*.json
 .kotlin
 .idea
 build
-jvm
+/jvm
 
 # Don't push godotty binaries 
 /addons/godotty
