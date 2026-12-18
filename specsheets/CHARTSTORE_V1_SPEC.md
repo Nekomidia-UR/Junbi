@@ -1,18 +1,9 @@
 # Chartstore V1
 - /{unique ID}
-- - clientstore.json or serverstore.json: stores chart identifier and other useful metadata for means of identifying and updating a chart
-- - chartinfo.json: stores information like available difficulties and their authors, included themes and other chart metadata [spec pending]
-- - assets/
-- - - audio.opus
-- - - thumbnail.png
-- - - banner.png
-- - - poster.png
-- - - mv.mp4
-- - themes[?]/ # Optional directory, will only be present if chartinfo.json configures it, used for custom themes that aren't separately on the server
-- - - {Theme} [Spec Pending]
-- - charts/
-- - - {Chart}: chart or charts as defined in the NECCHART spec
-
-## This spec assumes non-destructive decompression of archives, and is comparatively inefficient and slow.
-## This is for game scope storage, not archive construction
-## Themes may be transferred to the Theme Store instead of being stored per-chart
+- - audio.opus
+- - chart.neko  
+ID form:
+- l_[128-bit value] <- locally created charts
+- s_[128-bit value] <- server-backed charts  
+ID is generated either on adding a local file (for local charts) or when uploading a new chart to the server (for server-backed charts)
+The ID is generated fully at random and is checked against other currently assigned IDs and re-rolled if it collides which should be unlikely enough to never end up in a loop
