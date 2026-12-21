@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://c6yhuwhf1q2y7"]
+
+[ext_resource type="Script" uid="uid://b1wfpcjwt0im6" path="res://scripts/debug.gd" id="1_lgrwq"]
+
+[node name="DebugRoot" type="Control" unique_id=342812189]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lgrwq")
+
+[node name="DebugPanel" type="PanelContainer" parent="." unique_id=2019726556]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="DebugPanel" unique_id=134401897]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Here be notes"
+
+[node name="BackBTN" type="Button" parent="DebugPanel" unique_id=1850376597]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "Go Back"
+
+[node name="Debug2D" type="Node2D" parent="." unique_id=2130178851]
+
+[connection signal="pressed" from="DebugPanel/BackBTN" to="." method="_on_back_btn_pressed"]

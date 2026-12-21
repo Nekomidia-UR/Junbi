@@ -31,13 +31,18 @@ horizontal_alignment = 1
 [node name="ButtonSplit" type="VBoxContainer" parent="UICenter/MainSplit" unique_id=1278635953]
 layout_mode = 2
 
-[node name="RunButton" type="Button" parent="UICenter/MainSplit/ButtonSplit" unique_id=1542960164]
+[node name="RunBTN" type="Button" parent="UICenter/MainSplit/ButtonSplit" unique_id=1542960164]
 layout_mode = 2
 disabled = true
 text = "Run"
 
-[node name="QuitButton" type="Button" parent="UICenter/MainSplit/ButtonSplit" unique_id=1673716005]
+[node name="DebugSceneBTN" type="Button" parent="UICenter/MainSplit/ButtonSplit" unique_id=1300071118]
+layout_mode = 2
+text = "Run Debug Scene"
+
+[node name="QuitBTN" type="Button" parent="UICenter/MainSplit/ButtonSplit" unique_id=1673716005]
 layout_mode = 2
 text = "Quit"
 
-[connection signal="pressed" from="UICenter/MainSplit/ButtonSplit/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="UICenter/MainSplit/ButtonSplit/DebugSceneBTN" to="." method="_on_debug_scene_btn_pressed"]
+[connection signal="pressed" from="UICenter/MainSplit/ButtonSplit/QuitBTN" to="." method="_on_quit_button_pressed"]
