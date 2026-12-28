@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://b5unutkpbex55"]
+
+[ext_resource type="Script" uid="uid://dr4r0u6ybu8e8" path="res://src/main/kotlin/godot/junbi/note/NoteTest.kt" id="1_6ti16"]
+
+[node name="NoteTest" type="Control" unique_id=1113923177]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6ti16")
+
+[node name="ButtonContainer" type="VBoxContainer" parent="." unique_id=1170685384]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 195.0
+offset_bottom = 297.0
+
+[node name="NoteCreateButton" type="Button" parent="ButtonContainer" unique_id=713268244]
+layout_mode = 2
+text = "Spawn note"
+
+[node name="DirectionLabel" type="Label" parent="ButtonContainer" unique_id=230783546]
+layout_mode = 2
+text = "Direction:"
+
+[node name="DirectionButton" type="OptionButton" parent="ButtonContainer" unique_id=619761239]
+layout_mode = 2
+selected = 0
+item_count = 4
+popup/item_0/text = "UP"
+popup/item_0/id = 0
+popup/item_1/text = "RIGHT"
+popup/item_1/id = 1
+popup/item_2/text = "DOWN"
+popup/item_2/id = 2
+popup/item_3/text = "LEFT"
+popup/item_3/id = 3
+
+[node name="DurationLabel" type="Label" parent="ButtonContainer" unique_id=969931134]
+layout_mode = 2
+text = "Duration"
+
+[node name="DurationInputBox" type="TextEdit" parent="ButtonContainer" unique_id=1131964533]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "5.0"
+placeholder_text = "5.0"

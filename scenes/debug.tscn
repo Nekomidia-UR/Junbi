@@ -32,4 +32,16 @@ text = "Go Back"
 
 [node name="Debug2D" type="Node2D" parent="." unique_id=2130178851]
 
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1389348491]
+layout_mode = 0
+offset_left = 877.0
+offset_top = 1.0
+offset_right = 1150.0
+offset_bottom = 646.0
+
+[node name="NoteTestButton" type="Button" parent="VBoxContainer" unique_id=1786604669]
+layout_mode = 2
+text = "Note test"
+
 [connection signal="pressed" from="DebugPanel/BackBTN" to="." method="_on_back_btn_pressed"]
+[connection signal="pressed" from="VBoxContainer/NoteTestButton" to="." method="_on_note_test_button_pressed"]
