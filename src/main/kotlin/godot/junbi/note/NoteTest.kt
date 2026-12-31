@@ -5,6 +5,7 @@ import godot.api.Button
 import godot.api.Control
 import godot.api.OptionButton
 import godot.api.TextEdit
+import godot.core.NodePath
 import godot.core.Vector2
 import godot.extension.connectLambda
 
@@ -16,7 +17,7 @@ class NoteTest : Control() {
 	private val noteQueue = mutableListOf<Note>()
 
 	override fun _ready() {
-		noteCreateButton = getNode(NodePath("%NodeCreateBTN")) as Button
+		noteCreateButton = getNode(NodePath("%NoteCreateBTN")) as Button
 		directionButton = getNode(NodePath("%DirectionOBN")) as OptionButton
 		durationInputBox = getNode(NodePath("%DurationTED")) as TextEdit
 
