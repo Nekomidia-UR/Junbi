@@ -49,3 +49,23 @@ custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "5.0"
 placeholder_text = "5.0"
+
+[node name="NoteDispatcherLBL" type="Label" parent="ButtonVBC" unique_id=314490186]
+layout_mode = 2
+text = "Note dispatcher:"
+
+[node name="NoteDispatcherBTN" type="Button" parent="ButtonVBC" unique_id=1329840824]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Dispatch notes"
+
+[node name="DispatcherOffsetsLBL" type="Label" parent="ButtonVBC" unique_id=831727587]
+layout_mode = 2
+text = "Dispatcher offsets:"
+
+[node name="DispatcherOffsetsTED" type="TextEdit" parent="ButtonVBC" unique_id=651496092]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "1.0, 2.0, 5.0, 5.0"
+placeholder_text = "1.0, 2.0, 5.0, 5.0"

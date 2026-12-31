@@ -1,11 +1,13 @@
 package godot.junbi.note
 
 import godot.annotation.Script
+import godot.api.ImageTexture
 import godot.api.InputEvent
 import godot.api.InputEventKey
 import godot.api.Label
 import godot.api.Sprite2D
 import godot.api.Texture2D
+import godot.core.ClockDirection
 import godot.core.Key
 import godot.core.Vector2
 import godot.core.signal0
@@ -54,10 +56,15 @@ class Note(
 	companion object {
 		const val HIT_TIME_MIN: Double = 2.0
 		const val HIT_TIMEOUT: Double = -2.0
-		val arrowTextureUp: Texture2D = GD.load("res://resources/textures/arrow_up.png")!!
-		val arrowTextureRight: Texture2D = GD.load("res://resources/textures/arrow_right.png")!!
-		val arrowTextureDown: Texture2D = GD.load("res://resources/textures/arrow_down.png")!!
-		val arrowTextureLeft: Texture2D = GD.load("res://resources/textures/arrow_left.png")!!
+		val arrowTextures: List<ImageTexture> = rotations(GD.load("res://assets/textures/ArrowPlaceholder.png")!!)
+
+		fun rotations(source: Texture2D): List<ImageTexture> =
+			(0..3).map { turns ->
+				val image = source.getImage()!!
+				if (image.isCompressed()) image.decompress()
+				repeat(turns) { image.rotate90(ClockDirection.CLOCKWISE) }
+				ImageTexture.createFromImage(image)!!
+			}
 
 		enum class Direction {
 			UP,
@@ -74,15 +81,7 @@ class Note(
 				}
 			}
 
-			fun getIcon(): Texture2D { 
-				return when (this) {
-					//Do not do this, you know better. Rotate the single texture!
-					UP -> arrowTextureUp
-					RIGHT -> arrowTextureRight
-					DOWN -> arrowTextureDown
-					LEFT -> arrowTextureLeft
-				}
-			}
+			fun getIcon(): ImageTexture = arrowTextures[this.ordinal]
 
 			companion object {
 				fun fromString(string: String): Direction {
