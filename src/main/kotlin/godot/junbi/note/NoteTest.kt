@@ -16,9 +16,9 @@ class NoteTest : Control() {
 	private val noteQueue = mutableListOf<Note>()
 
 	override fun _ready() {
-		noteCreateButton = getNode("ButtonContainer/NoteCreateButton") as Button
-		directionButton = getNode("ButtonContainer/DirectionButton") as OptionButton
-		durationInputBox = getNode("ButtonContainer/DurationInputBox") as TextEdit
+		noteCreateButton = getNode(NodePath("%NodeCreateBTN")) as Button
+		directionButton = getNode(NodePath("%DirectionOBN")) as OptionButton
+		durationInputBox = getNode(NodePath("%DurationTED")) as TextEdit
 
 		noteCreateButton.pressed.connectLambda { createNote() }
 	}

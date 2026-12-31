@@ -11,22 +11,22 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_6ti16")
 
-[node name="ButtonContainer" type="VBoxContainer" parent="." unique_id=1170685384]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 12.0
-offset_right = 195.0
-offset_bottom = 297.0
+[node name="ButtonVBC" type="VBoxContainer" parent="." unique_id=1170685384]
+layout_mode = 1
+offset_right = 99.0
+offset_bottom = 164.0
 
-[node name="NoteCreateButton" type="Button" parent="ButtonContainer" unique_id=713268244]
+[node name="NoteCreateBTN" type="Button" parent="ButtonVBC" unique_id=713268244]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Spawn note"
 
-[node name="DirectionLabel" type="Label" parent="ButtonContainer" unique_id=230783546]
+[node name="DirectionLBL" type="Label" parent="ButtonVBC" unique_id=230783546]
 layout_mode = 2
 text = "Direction:"
 
-[node name="DirectionButton" type="OptionButton" parent="ButtonContainer" unique_id=619761239]
+[node name="DirectionOBN" type="OptionButton" parent="ButtonVBC" unique_id=619761239]
+unique_name_in_owner = true
 layout_mode = 2
 selected = 0
 item_count = 4
@@ -39,11 +39,12 @@ popup/item_2/id = 2
 popup/item_3/text = "LEFT"
 popup/item_3/id = 3
 
-[node name="DurationLabel" type="Label" parent="ButtonContainer" unique_id=969931134]
+[node name="DurationLBL" type="Label" parent="ButtonVBC" unique_id=969931134]
 layout_mode = 2
 text = "Duration"
 
-[node name="DurationInputBox" type="TextEdit" parent="ButtonContainer" unique_id=1131964533]
+[node name="DurationTED" type="TextEdit" parent="ButtonVBC" unique_id=1131964533]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "5.0"
