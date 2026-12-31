@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dmcc71le61m6k"
-path="res://.godot/imported/arrow_right.png-7b0e71242d43837ffeaae26c3748eefd.ctex"
+uid="uid://bwgw3vlka0wlp"
+path="res://.godot/imported/ArrowPlaceholder.png-9f93d303ca4639d943defbdef37ea093.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/textures/arrow_right.png"
-dest_files=["res://.godot/imported/arrow_right.png-7b0e71242d43837ffeaae26c3748eefd.ctex"]
+source_file="res://assets/textures/ArrowPlaceholder.png"
+dest_files=["res://.godot/imported/ArrowPlaceholder.png-9f93d303ca4639d943defbdef37ea093.ctex"]
 
 [params]
 
