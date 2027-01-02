@@ -42,10 +42,14 @@ class NoteTest : Control() {
 	}
 
 	private fun dispatchNotes() {
+		val offsets = noteDispatcherOffsetsInput.text.split(",").map { it.trim().toDouble() }
 		val noteDispatcher = NoteDispatcher(
-			noteDispatcherOffsetsInput.text.split(",").map { it.trim().toDouble() },
+			offsets,
 			durationInputBox.text.toDouble(),
-			makeDirection()
+			makeDirection(),
+			offsets.map { false },
+			offsets.map { null }
+
 		)
 		addChild(noteDispatcher)
 	}

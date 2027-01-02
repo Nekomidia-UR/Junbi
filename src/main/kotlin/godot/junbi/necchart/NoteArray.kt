@@ -21,6 +21,16 @@ data class NoteArray(val notes: Array<Note>) {
 		notes[index] = element
 	}
 
+	fun toNodeNoteList(direction: godot.junbi.note.Note.Companion.Direction): List<godot.junbi.note.Note> =
+		notes.map { note ->
+			godot.junbi.note.Note(
+				direction,
+				(note.noteDuration) / 1000.0,
+				false,
+				note.isHold,
+				note.holdDuration?.let { it / 1000.0 }
+			)
+		}
 	companion object {
 		fun readFromStream(stream: InputStream): NoteArray {
 			val noteCountBuffer = ByteArray(4)

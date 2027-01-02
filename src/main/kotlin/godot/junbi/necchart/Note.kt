@@ -3,7 +3,7 @@ package godot.junbi.necchart
 import java.io.InputStream
 
 data class Note(
-	val appearTime: Long,
+	val noteDuration: Long,
 	val isHold: Boolean,
 	val holdDuration: Long? = null
 ) {

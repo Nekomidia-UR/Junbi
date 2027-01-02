@@ -17,7 +17,9 @@ import godot.global.GD
 class Note(
 	val direction: Direction,
 	var timeLeft: Double,
-	var isNext: Boolean = true
+	var isNext: Boolean = true,
+	val isHold: Boolean = false, // TODO: implement hold logic
+	val holdDuration: Double? = null
 ) : Sprite2D() {
 	private lateinit var debugLabel: Label
 	val unloaded by signal0()
